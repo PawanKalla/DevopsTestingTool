@@ -1,0 +1,204 @@
+<template>
+    <lightning-card title="Account Detail">
+        <div class="slds-p-around_medium">
+            <lightning-layout multiple-rows>
+                <lightning-layout-item size="12">
+                    <h2>Account Details</h2>
+                    <lightning-record-edit-form record-id={recordId} object-api-name="Account">
+                        <lightning-messages></lightning-messages>
+                        <lightning-input-field field-name="Name"></lightning-input-field>
+                        <lightning-input-field field-name="Industry"></lightning-input-field>
+                        <lightning-input-field field-name="Phone"></lightning-input-field>
+                        <lightning-input-field field-name="Website"></lightning-input-field>
+                        <!-- <lightning-button class="slds-m-top_small" variant="brand" type="submit" name="update" label="Save"></lightning-button> -->
+                    </lightning-record-edit-form>
+                </lightning-layout-item>
+                
+                <lightning-layout-item size="12">
+                    <h2>Contact Details</h2>
+                    <div class="slds-p-around_medium">
+                        <lightning-combobox 
+                            name="contactDropdown" 
+                            label="Select Contact" 
+                            value={selectedContactId} 
+                            placeholder="Select a contact" 
+                            options={contactOptions}
+                            onchange={handleContactChange}>
+                        </lightning-combobox>
+                    </div>
+                    
+                    <div class="slds-p-around_medium" if:true={selectedContactId}>
+                        <lightning-record-view-form record-id={selectedContactId} object-api-name="Contact">
+                            <lightning-messages></lightning-messages>
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col">
+                                    <span>
+                                        <lightning-output-field field-name="FirstName"></lightning-output-field>
+                                    </span>
+                                </div>
+                                <div class="slds-col">
+                                    <span>
+                                        <lightning-output-field field-name="LastName"></lightning-output-field>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col">
+                                    <span>
+                                        <lightning-output-field field-name="Phone"></lightning-output-field>
+                                    </span>
+                                </div>
+                                <div class="slds-col">
+                                    <span>
+                                        <lightning-output-field field-name="Email"></lightning-output-field>
+                                    </span>
+                                </div>
+                            </div>
+                        </lightning-record-view-form>
+                    </div>
+                </lightning-layout-item>
+
+                
+                
+                <lightning-layout-item size="12">
+                    <h5>Verizon Details</h5>
+
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <span>
+                                <lightning-input
+                                    label="NPP Rep First Name"
+                                    value={strRep1Firstname}
+                                    onchange={handleInputChange}
+                                    data-id="strRep1Firstname">
+                                </lightning-input>
+                            </span>
+                        </div>
+                        <div class="slds-col">
+                             <span>
+                                
+                                <lightning-input
+                        label="NPP Rep Last Name"
+                        value={strRep1LastName}
+                        onchange={handleInputChange}
+                        data-id="strRep1LastName">
+                    </lightning-input>
+                            </span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <span>
+                                <lightning-input
+                        label="NPP Rep Phone"
+                        value={strRep1Phone}
+                        onchange={handleInputChange}
+                        type="tel"
+                        data-id="strRep1Phone">
+                    </lightning-input>
+                            </span>
+                        </div>
+                        <div class="slds-col">
+                             <span>
+                               <lightning-input
+                                    label="NPP Rep Email"
+                                    value={strRep1Email}
+                                    onchange={handleInputChange}
+                                    type="email"
+                                    data-id="strRep1Email">
+                                </lightning-input>
+                            </span>
+                        </div>
+                    </div>
+
+
+                    
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <span>
+                                <lightning-combobox
+                        label="Company Size"
+                        value={strSelectedVerizonCompanysize}
+                        onchange={handleInputChange}
+                        data-id="strSelectedVerizonCompanysize"
+                        options={companySizeOptions}>
+                    </lightning-combobox>
+                            </span>
+                        </div>
+                        <div class="slds-col">
+                             <span>
+                                <lightning-combobox
+                        label="Call Referral First"
+                        value={strCallFirstReferral}
+                        onchange={handleInputChange}
+                        data-id="strCallFirstReferral"
+                        options={callReferralOptions}>
+                    </lightning-combobox>
+                            </span>
+                        </div>
+                    </div>
+
+                     
+                
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <span>
+                                <lightning-combobox
+                        label="Company Size"
+                        value={strSelectedVerizonCompanysize}
+                        onchange={handleInputChange}
+                        data-id="strSelectedVerizonCompanysize"
+                        options={companySizeOptions}>
+                    </lightning-combobox>
+                            </span>
+                        </div>
+                        <div class="slds-col">
+                             <span>
+                                <lightning-combobox
+                        label="Call Referral First"
+                        value={strCallFirstReferral}
+                        onchange={handleInputChange}
+                        data-id="strCallFirstReferral"
+                        options={callReferralOptions}>
+                    </lightning-combobox>
+                            </span>
+                        </div>
+                    </div>
+                     
+
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <span>
+                                <lightning-input
+                        label="Permission Granted By"
+                        value={strPermissionGrantedBy}
+                        onchange={handleInputChange}
+                        data-id="strPermissionGrantedBy">
+                    </lightning-input>
+                            </span>
+                        </div>
+                        <div class="slds-col">
+                             <span>
+                                <lightning-textarea
+                        label="Description"
+                        value={strDescription}
+                        onchange={handleInputChange}
+                        data-id="strDescription"
+                        rows="5" cols="60">
+                    </lightning-textarea>
+                            </span>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+
+                <lightning-layout-item size = '12'>
+                <button class="slds-button slds-button_brand">Send Lead To Verizon</button>
+                <button class="slds-button slds-button_brand">Back</button>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-card>
+</template>

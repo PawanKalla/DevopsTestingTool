@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalClientApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>sneha.chechani@sigmainfo.net</contactEmail>
+    <distributionState>Local</distributionState>
+    <isProtected>false</isProtected>
+    <label>Demo Partner Org</label>
+    <orgScopedExternalApp>00DdL0000054mP3:Demo_Partner_Org</orgScopedExternalApp>
+</ExternalClientApplication>

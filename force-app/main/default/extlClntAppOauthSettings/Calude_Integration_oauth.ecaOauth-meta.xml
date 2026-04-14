@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtlClntAppOauthSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <commaSeparatedOauthScopes>Api, Full, RefreshToken, SFApiPlatform, EinsteinGPT, MCP</commaSeparatedOauthScopes>
+    <externalClientApplication>Calude_Integration</externalClientApplication>
+    <isFirstPartyAppEnabled>false</isFirstPartyAppEnabled>
+    <label>Calude_Integration_oauth</label>
+    <oauthLink>00DdL0000054mP3:888dL000001Baqn</oauthLink>
+</ExtlClntAppOauthSettings>

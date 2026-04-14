@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Custom Report List View" icon-name="custom:custom14">
+        <!-- <lightning-input type="search" label="Search" value={searchKey} onchange={handleSearch}></lightning-input> -->
+        <lightning-datatable 
+            key-field="id" 
+            data={reports} 
+            columns={columns} 
+            hide-checkbox-column>
+        </lightning-datatable>
+        <!-- <template if:true={reports}>
+            <lightning-button-group>
+                <lightning-button label="Previous" onclick={handlePrevious} disabled={disablePrevious}></lightning-button>
+                <lightning-button label="Next" onclick={handleNext} disabled={disableNext}></lightning-button>
+            </lightning-button-group>
+        </template> -->
+        <template if:true={error}>
+            <p>{error}</p>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtlClntAppOauthSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <commaSeparatedOauthScopes>Api, Full, RefreshToken</commaSeparatedOauthScopes>
+    <externalClientApplication>Demo_Partner_Org</externalClientApplication>
+    <isFirstPartyAppEnabled>false</isFirstPartyAppEnabled>
+    <label>Demo_Partner_Org_oauth</label>
+    <oauthLink>00DdL0000054mP3:888dL000000tlHd</oauthLink>
+</ExtlClntAppOauthSettings>
